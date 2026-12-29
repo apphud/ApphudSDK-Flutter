@@ -1,3 +1,16 @@
+## 3.8.0 — 2026-12-29
+
+- **Action required for iOS apps that use CocoaPods:** add this line to the `Runner` target in `ios/Podfile`, then run `pod update ApphudSDK` in the `ios` folder. The CocoaPods registry no longer accepts new versions, so `pod install` fails without the line. Apps that use Swift Package Manager (the default since Flutter 3.44) change nothing and must not add the line.
+  ```ruby
+  pod 'ApphudSDK', :git => 'https://github.com/apphud/ApphudSDK.git', :tag => '4.9.1'
+  ```
+- [iOS] Buying an expired subscription again now gives premium access at once. Before, the new purchase could stay unsent to Apphud, and the subscription looked inactive.
+- [iOS] Buying an expired subscription again now shows the payment sheet on the first call. Before, `Apphud.purchase()` could return without an error and without a sheet, and nothing was bought.
+- [iOS] A purchase of a subscription that is already active is no longer reported as successful when the App Store was not contacted. It returns an error with code -990.
+- [Android] The paywall checkout, cancellation and payment error events now carry the base plan.
+- The web paywall methods of iOS SDK 4.9.0 are not available in Flutter yet.
+- Updated native dependencies to iOS 4.9.1 and Android 3.8.1.
+
 ## 3.7.0 — 2026-11-12
 
 - [Android] Added `Apphud.consumePurchase(purchaseToken)`. It consumes a one-time Google Play purchase that was acknowledged but not consumed, so the product can be bought again. On iOS it returns an error.

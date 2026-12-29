@@ -32,6 +32,13 @@ target 'Runner' do
   use_modular_headers!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+
+  # CocoaPods has no ApphudSDK newer than 4.7.2, so it comes from GitHub.
+  # Keep the tag in sync with ios/apphud.podspec. With Swift Package Manager the
+  # plugin is not a pod, and this line would link a second copy of ApphudSDK.
+  if current_target_definition.dependencies.any? { |dependency| dependency.name == 'apphud' }
+    pod 'ApphudSDK', :git => 'https://github.com/apphud/ApphudSDK.git', :tag => '4.9.1'
+  end
 end
 
 post_install do |installer|

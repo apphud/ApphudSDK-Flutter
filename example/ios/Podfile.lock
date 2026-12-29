@@ -1,29 +1,34 @@
 PODS:
-  - apphud (3.7.0):
-    - ApphudSDK (= 4.7.2)
+  - apphud (3.8.0):
+    - ApphudSDK (= 4.9.1)
     - Flutter
-  - ApphudSDK (4.7.2)
+  - ApphudSDK (4.9.1)
   - Flutter (1.0.0)
 
 DEPENDENCIES:
   - apphud (from `.symlinks/plugins/apphud/ios`)
+  - ApphudSDK (from `https://github.com/apphud/ApphudSDK.git`, tag `4.9.1`)
   - Flutter (from `Flutter`)
-
-SPEC REPOS:
-  trunk:
-    - ApphudSDK
 
 EXTERNAL SOURCES:
   apphud:
     :path: ".symlinks/plugins/apphud/ios"
+  ApphudSDK:
+    :git: https://github.com/apphud/ApphudSDK.git
+    :tag: 4.9.1
   Flutter:
     :path: Flutter
 
-SPEC CHECKSUMS:
-  apphud: 6b9124aa971725e267326023de001d1bc782087e
-  ApphudSDK: a26e5ffc82b61480dcb88ca9d24986531142fbe1
-  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+CHECKOUT OPTIONS:
+  ApphudSDK:
+    :git: https://github.com/apphud/ApphudSDK.git
+    :tag: 4.9.1
 
-PODFILE CHECKSUM: 599cb19ad484f16faa3fabbb0979ea3b0c9028a6
+SPEC CHECKSUMS:
+  apphud: d4672fb06216bed8b5456428951d264aa904de0e
+  ApphudSDK: bb79e2489db7caa82cdb7b41ab159ae84d8f998d
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+
+PODFILE CHECKSUM: bbf28d79a0edfd18f92a4f09ef7482d282dfdb66
 
 COCOAPODS: 1.16.2

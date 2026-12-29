@@ -87,11 +87,27 @@ Create your account at [Apphud for free](https://app.apphud.com/sign_up?utm_sour
 
 ### iOS: CocoaPods and Swift Package Manager
 
-The iOS part of the plugin supports both CocoaPods and Swift Package Manager, no extra setup required. On Flutter 3.24+ with Swift Package Manager enabled (the default since Flutter 3.44) the native ApphudSDK dependency resolves via SPM; on older Flutter versions or with SPM disabled, CocoaPods is used as before.
+The iOS part of the plugin supports both Swift Package Manager and CocoaPods.
+
+**Swift Package Manager** (Flutter 3.24+ with SPM enabled, the default since Flutter 3.44): no extra setup is required.
+
+**CocoaPods** (older Flutter versions, or SPM disabled): add this line to the `Runner` target in `ios/Podfile`:
+
+```ruby
+pod 'ApphudSDK', :git => 'https://github.com/apphud/ApphudSDK.git', :tag => '4.9.1'
+```
+
+Then run this in the `ios` folder. In a project without a `Podfile.lock`, run `pod install` instead:
+
+```sh
+pod update ApphudSDK
+```
+
+The line is required because the CocoaPods registry no longer accepts new versions, and the latest ApphudSDK there is 4.7.2. Without it, `pod install` cannot find ApphudSDK 4.9.1. If you switch to Swift Package Manager later, remove the line: otherwise the app contains ApphudSDK twice. When you update the plugin, update the tag to the iOS SDK version given in the [changelog](CHANGELOG.md).
 
 ## Identity V2
 
-The plugin uses native iOS SDK 4.7.2 and Android SDK 3.7.2. Existing calls keep
+The plugin uses native iOS SDK 4.9.1 and Android SDK 3.8.1. Existing calls keep
 **V1 by default**. Opt in to V2 explicitly:
 
 ```dart
