@@ -1,4 +1,4 @@
-## 3.8.0 — 2026-12-28
+## 3.8.0 — 2026-12-29
 
 - **Action required for iOS apps that use CocoaPods:** add this line to the `Runner` target in `ios/Podfile`, then run `pod update ApphudSDK` in the `ios` folder. The CocoaPods registry no longer accepts new versions, so `pod install` fails without the line. Apps that use Swift Package Manager (the default since Flutter 3.44) change nothing and must not add the line.
   ```ruby
